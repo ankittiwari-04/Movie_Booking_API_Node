@@ -4,6 +4,9 @@ const bodyParser = require('body-parser');
 const dotenv = require('dotenv');
 const mongoose = require('mongoose');
 
+// Movie model
+const Movie = require('./models/movie.model');
+
 // Load environment variables
 dotenv.config();
 
@@ -28,12 +31,26 @@ app.listen(process.env.PORT, async () => {
 
     console.log(`Server started on Port ${process.env.PORT} !!`);
 
-    // MongoDB connection
-    mongoose.connect(process.env.DB_URL, {})
-        .then(() => {
-            console.log("Connected to mongo");
-        })
-        .catch((err) => {
-            console.log("Not able to connect mongo", err);
+    try {
+        // MongoDB connection
+        await mongoose.connect(process.env.DB_URL);
+        console.log("Connected to mongo");
+
+        // Insert movie (fixed fields)
+        await Movie.create({
+            name: "Bacchan Pandey",
+            description: "Comedy masala movie",
+            casts: ["Akshay Kumar", "Kriti Sanon", "Jaqueline Fernandiz"],
+            director: "Farhad Samji",
+            trailerUrl: "https://www.youtube.com/watch?v=example",
+            language: "Hindi",
+            releaseDate: new Date("2025-12-25"),
+            releaseStatus: "RELEASED"
         });
+
+        console.log("Movie inserted successfully");
+
+    } catch (err) {
+        console.error("Not able to connect mongo", err);
+    }
 });

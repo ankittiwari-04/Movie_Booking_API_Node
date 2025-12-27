@@ -1,16 +1,14 @@
 {
   "name": "project-movie-booking-backend-app",
   "version": "1.0.0",
-  "description": " This is a backend application for Movie Booking ,similar to bookmyshow",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node index.js"
   },
-  "author": "Ankit tiwari",
-  "license": "ISC",
   "dependencies": {
-    "dotenv": "^17.2.3",
-    "express": "^5.2.1",
-    "mongoose": "^9.0.1"
+    "express": "^4.19.2",
+    "mongoose": "^8.0.0",
+    "dotenv": "^16.4.5",
+    "body-parser": "^1.20.2"
   }
 }
